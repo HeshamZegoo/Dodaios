@@ -30,7 +30,7 @@ def cfg() -> JarvisConfig:
     config = JarvisConfig()
     config.integrations.twilio = TwilioConfig(
         enabled=True,
-        account_sid="AC0123456789abcdef0123456789abcdef",
+        account_sid="AC" + ("0" * 32),
         phone_number="+49301234567",
         allowed_callers=[_OWNER],
         public_base_url="https://jarvis.example.com",
