@@ -22,7 +22,7 @@ def fake_cfg() -> JarvisConfig:
     cfg = JarvisConfig()
     cfg.integrations.twilio = TwilioConfig(
         enabled=True,
-        account_sid="AC0123456789abcdef0123456789abcdef",
+        account_sid="AC" + ("0" * 32),
         phone_number="+49301234567",
         allowed_callers=["+4915112345678"],
         public_base_url="https://jarvis.example.com",
@@ -404,7 +404,7 @@ def test_outbound_route_places_call(app, secret_store, fake_cfg, monkeypatch):
     assert captured["opening"] == "Hallo Christoph."
     assert captured["from_number"] == "+49301234567"
     assert captured["public_base_url"] == "https://jarvis.example.com"
-    assert captured["account_sid"] == "AC0123456789abcdef0123456789abcdef"
+    assert captured["account_sid"] == "AC" + ("0" * 32)
     assert captured["auth_token"] == "supersecrettoken"
 
 
