@@ -75,7 +75,7 @@ function installFetchMock(routes: Record<string, () => RouteResult>) {
 // Deliberately long values to prove no truncation.
 const LONG_PUBLIC_URL =
   "https://jarvis-telephony-gateway.example-company-domain.com/twilio/voice";
-const FULL_ACCOUNT_SID = "AC0123456789abcdef0123456789abcdef";
+const FULL_ACCOUNT_SID = `AC${"0".repeat(32)}`;
 
 const STATUS_OK = {
   available: true,
